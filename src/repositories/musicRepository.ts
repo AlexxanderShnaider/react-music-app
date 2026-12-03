@@ -109,6 +109,27 @@ export const musicRepository = {
     return results.filter(isTrack).map(toTrack);
   },
 
+
+  async getTracksByIds(
+    ids: number[],
+    signal?: AbortSignal
+  ): Promise<Track[]> {
+    const tracks: Track[] = [];
+    const uniqueIds = [...new Set(ids)];
+
+    for (let index = 0; index < uniqueIds.length; index += 50) {
+      const batch = uniqueIds.slice(index, index + 50);
+
+      const results = await request("lookup", {
+        id: batch.join(","),
+      }, signal);
+
+      tracks.push(...results.filter(isTrack).map(toTrack));
+    }
+
+    return tracks;
+  },
+
   async getTrack(id: number, signal?: AbortSignal): Promise<Track> {
     const results = await request(
       "lookup",

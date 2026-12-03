@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useTrack } from "../hooks/useMusic";
 import StatusMessage from "../components/StatusMessage";
+import TrackActions from "../components/TrackActions";
 import { formatDate, formatDuration } from "../utils/format";
 
 export default function TrackPage() {
@@ -58,6 +59,11 @@ export default function TrackPage() {
         <dt>Release date</dt>
         <dd>{formatDate(track.releaseDate)}</dd>
       </dl>
+
+
+      <div className="mb-6 max-w-sm">
+        <TrackActions trackId={track.id} />
+      </div>
 
       {track.trackUrl && (
         <a

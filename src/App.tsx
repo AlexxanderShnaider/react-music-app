@@ -9,6 +9,9 @@ import Header from "./components/Header";
 import CatalogPage from "./pages/CatalogPage";
 import TrackPage from "./pages/TrackPage";
 import ArtistPage from "./pages/ArtistPage";
+import FavoritesPage from "./pages/FavoritesPage";
+import PlaylistsPage from "./pages/PlaylistsPage";
+import PlaylistPage from "./pages/PlaylistPage";
 
 export default function App() {
   return (
@@ -28,6 +31,21 @@ export default function App() {
             <Route
               path="/artists/:id"
               element={<ArtistPage />}
+            />
+
+            <Route
+              path="/favorites"
+              element={<FavoritesPage />}
+            />
+
+            <Route
+              path="/playlists"
+              element={<PlaylistsPage />}
+            />
+
+            <Route
+              path="/playlists/:id"
+              element={<PlaylistPage />}
             />
 
             <Route

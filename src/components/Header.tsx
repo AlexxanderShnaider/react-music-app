@@ -8,9 +8,17 @@ export default function Header() {
           Music Explorer
         </Link>
 
-        <nav>
+        <nav className="flex flex-wrap gap-5">
           <Link to="/" className="hover:underline">
             Catalog
+          </Link>
+        
+          <Link to="/favorites" className="hover:underline">
+            Favorites
+          </Link>
+
+          <Link to="/playlists" className="hover:underline">
+            Playlists
           </Link>
         </nav>
       </div>

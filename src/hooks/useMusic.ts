@@ -9,6 +9,18 @@ export function useTracks(term: string) {
   });
 }
 
+
+export function useSavedTracks(ids: number[]) {
+  const sortedIds = [...new Set(ids)].sort((a, b) => a - b);
+
+  return useQuery({
+    queryKey: ["music", "saved", sortedIds],
+    queryFn: ({ signal }) =>
+      musicRepository.getTracksByIds(sortedIds, signal),
+    enabled: sortedIds.length > 0,
+  });
+}
+
 export function useTrack(id: number) {
   return useQuery({
     queryKey: ["music", "track", id],

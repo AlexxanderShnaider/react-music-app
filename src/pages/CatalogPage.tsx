@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { useTracks } from "../hooks/useMusic";
 import SearchForm from "../components/SearchForm";
 import TrackCard from "../components/TrackCard";
+import TrackActions from "../components/TrackActions";
 import StatusMessage from "../components/StatusMessage";
 import type { Track } from "../models/music";
 
@@ -180,7 +181,9 @@ export default function CatalogPage() {
                 <TrackCard
                   key={track.id}
                   track={track}
-                />
+                >
+                  <TrackActions trackId={track.id} />
+                </TrackCard>
               ))}
             </div>
           )}
