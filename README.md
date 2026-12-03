@@ -1,75 +1,125 @@
-# React + TypeScript + Vite
+# Music Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Лабораторна робота №12. Варіант 30.
 
-Currently, two official plugins are available:
+Music Explorer — SPA-застосунок для пошуку музики,
+перегляду інформації про треки та виконавців,
+формування списку обраного та власних плейлистів.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Deployment
 
-## React Compiler
+https://alexxandershnaider.github.io/react-music-app/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Функціональність
 
-## Expanding the ESLint configuration
+- Пошук музичних треків.
+- Фільтрація за жанром, сортування та пагінація.
+- Детальний перегляд треків.
+- Перегляд виконавців та їхніх альбомів.
+- Додавання та видалення треків зі списку обраного.
+- Створення, редагування та видалення плейлистів.
+- Управління вмістом плейлистів.
+- Валідація форм.
+- Світла та темна теми.
+- Збереження клієнтських даних між сеансами.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Технології
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19
+- TypeScript
+- Vite
+- React Router
+- TanStack Query
+- Zustand
+- React Hook Form
+- Zod
+- Tailwind CSS
+- IndexedDB
+- iTunes Search API
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Запуск
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Необхідно встановити Node.js 22.22 або новішої версії.
 
-```
+    npm ci
+    npm run dev
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Перевірка коду та збірка:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    npm run lint
+    npm run build
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Перегляд production-збірки:
 
-```
+    npm run preview
+
+## Архітектура
+
+Проєкт використовує type-first підхід.
+Файли згруповані за технічною відповідальністю.
+
+    src/
+    ├── components/
+    ├── pages/
+    ├── models/
+    ├── repositories/
+    ├── hooks/
+    ├── stores/
+    ├── schemas/
+    ├── utils/
+    ├── App.tsx
+    ├── main.tsx
+    └── index.css
+
+Repository відокремлює компоненти від HTTP-логіки
+та формату відповідей зовнішнього API.
+
+Custom hooks інкапсулюють конфігурацію запитів
+TanStack Query.
+
+Компоненти відповідають за відображення даних
+та взаємодію з користувачем.
+
+## Управління станом
+
+Server state управляється через TanStack Query.
+Музичні дані отримуються з iTunes Search API
+та зберігаються в кеші запитів.
+
+Client state управляється через Zustand.
+Обране та налаштування теми зберігаються в localStorage.
+Плейлисти зберігаються в IndexedDB.
+
+Операції зміни плейлистів виконуються асинхронно
+через playlistRepository та useMutation.
+
+Параметри пошуку, фільтрації, сортування
+та пагінації зберігаються в URL.
+
+## Маршрутизація
+
+| Маршрут | Призначення |
+| --- | --- |
+| / | Музичний каталог |
+| /tracks/:id | Інформація про трек |
+| /artists/:id | Виконавець та альбоми |
+| /favorites | Обрані треки |
+| /playlists | Управління плейлистами |
+| /playlists/:id | Вміст плейлиста |
+
+HashRouter забезпечує коректну маршрутизацію
+при розгортанні на GitHub Pages.
+
+## Додаткові можливості
+
+- Темна тема зі збереженням стану.
+- Lazy loading сторінок через React.lazy та Suspense.
+
+## API
+
+Музичні дані надаються iTunes Search API.
+
+https://itunes.apple.com/
+
+Застосунок не потребує власного backend або API-ключа.
+Плейлисти та обране зберігаються локально в браузері.
