@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: var(--app-canvas);
+  --color-panel: var(--app-panel);
+  --color-ink: var(--app-ink);
+  --color-muted: var(--app-muted);
+  --color-line: var(--app-line);
+  --color-accent: var(--app-accent);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-accent-ink: var(--app-accent-ink);
+  --color-danger: var(--app-danger);
+  --color-positive: var(--app-positive);
+}
+
+:root {
+  color-scheme: light;
+
+  --app-canvas: #f5f5fa;
+  --app-panel: #ffffff;
+  --app-ink: #19172b;
+  --app-muted: #625f76;
+  --app-line: #e0deeb;
+
+  --app-accent: #6d28d9;
+  --app-accent-soft: #ede9fe;
+  --app-accent-ink: #5b21b6;
+
+  --app-danger: #b91c1c;
+  --app-positive: #15803d;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-canvas: #101019;
+  --app-panel: #1b1b29;
+  --app-ink: #f1f0f7;
+  --app-muted: #aaa8bf;
+  --app-line: #343347;
+
+  --app-accent: #7c3aed;
+  --app-accent-soft: #322450;
+  --app-accent-ink: #c4b5fd;
+
+  --app-danger: #fca5a5;
+  --app-positive: #86efac;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--app-line);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--app-canvas);
+    color: var(--app-ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    background-color: var(--app-panel);
+    color: var(--app-ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--app-muted);
+  }
+
+  button {
+    cursor: pointer;
+    transition: opacity 150ms, background-color 150ms;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled):hover {
+    opacity: 0.85;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--app-accent-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--app-accent-soft);
+    color: var(--app-accent-ink);
+  }
+}
