@@ -1,122 +1,86 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { useTracks } from "./hooks/useMusic";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [input, setInput] = useState("Queen");
+  const [search, setSearch] = useState("Queen");
+
+  const { data, isPending, isError, error, isFetching, refetch } =
+    useTracks(search);
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (input.trim()) {
+      setSearch(input.trim());
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <main className="mx-auto max-w-4xl p-8">
+      <h1 className="mb-6 text-3xl font-bold">Music Explorer</h1>
+
+      <form onSubmit={handleSearch} className="mb-6 flex gap-3">
+        <input
+          className="flex-1 rounded border p-3"
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          placeholder="Search music"
+          required
+        />
+
+        <button className="rounded bg-slate-900 px-5 text-white" type="submit">
+          Search
         </button>
-      </section>
+      </form>
 
-      <div className="ticks"></div>
+      {isPending && <p>Loading tracks...</p>}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      {isError && (
+        <div>
+          <p className="text-red-600">{error.message}</p>
+          <button
+            className="mt-3 rounded border px-4 py-2"
+            onClick={() => refetch()}
+          >
+            Try again
+          </button>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      )}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {isFetching && !isPending && <p>Updating tracks...</p>}
+
+      {data && (
+        <div>
+          <p className="mb-4 text-slate-500">Found {data.length} tracks</p>
+
+          {data.length === 0 && <p>No tracks found.</p>}
+
+          {data.map((track) => (
+            <article key={track.id} className="border-b py-4">
+              <h2 className="font-semibold">{track.title}</h2>
+
+              <p>{track.artistName}</p>
+
+              <p className="text-sm text-slate-500">
+                {track.albumName} | {track.genre}
+              </p>
+
+              {track.trackUrl && (
+                <a
+                  className="text-sm underline"
+                  href={track.trackUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View on iTunes
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+    </main>
+  );
 }
-
-export default App
