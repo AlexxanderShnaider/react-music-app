@@ -36,7 +36,7 @@ export default function SavedTrackList({
   return (
     <>
       {query.isFetching && (
-        <p className="mb-4 text-sm text-slate-500">
+        <p className="mb-4 text-sm text-muted">
           Updating tracks...
         </p>
       )}
@@ -47,7 +47,7 @@ export default function SavedTrackList({
 
           if (!track) {
             return (
-              <article key={id} className="rounded-lg border p-4">
+              <article key={id} className="rounded-xl border p-4">
                 <p>Track {id} is no longer available.</p>
 
                 <div className="mt-4">

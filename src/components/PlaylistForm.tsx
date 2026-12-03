@@ -55,7 +55,7 @@ export default function PlaylistForm({
   return (
     <form
       onSubmit={handleSubmit(submit)}
-      className="mb-8 flex max-w-xl flex-col gap-3 rounded-lg border p-5"
+      className="mb-8 flex max-w-xl flex-col gap-3 rounded-2xl border border-line bg-panel p-6 shadow-sm"
     >
       <h2 className="text-xl font-semibold">
         {playlist ? "Edit playlist" : "Create playlist"}
@@ -67,12 +67,12 @@ export default function PlaylistForm({
         <input
           {...register("name")}
           aria-invalid={Boolean(errors.name)}
-          className="rounded border p-2"
+          className="rounded-lg border p-2"
         />
       </label>
 
       {errors.name && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {errors.name.message}
         </p>
       )}
@@ -84,12 +84,12 @@ export default function PlaylistForm({
           {...register("description")}
           aria-invalid={Boolean(errors.description)}
           rows={3}
-          className="rounded border p-2"
+          className="rounded-lg border p-2"
         />
       </label>
 
       {errors.description && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {errors.description.message}
         </p>
       )}
@@ -98,7 +98,7 @@ export default function PlaylistForm({
         <button
           type="submit"
           disabled={isSaving || mutation.isPending}
-          className="rounded bg-slate-900 px-4 py-2 text-white disabled:opacity-40"
+          className="rounded-lg bg-accent px-4 py-2 text-white disabled:opacity-40"
         >
           {mutation.isPending
             ? "Saving..."
@@ -112,7 +112,7 @@ export default function PlaylistForm({
             type="button"
             disabled={mutation.isPending}
             onClick={onCancel}
-            className="rounded border px-4 py-2"
+            className="rounded-lg border px-4 py-2"
           >
             Cancel
           </button>
@@ -120,7 +120,7 @@ export default function PlaylistForm({
       </div>
 
       {mutation.isError && (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="text-danger">
           {mutation.error.message}
         </p>
       )}

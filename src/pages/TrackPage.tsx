@@ -41,12 +41,12 @@ export default function TrackPage() {
 
       <Link
         to={`/artists/${track.artistId}`}
-        className="text-xl text-slate-600 underline"
+        className="text-xl text-muted underline"
       >
         {track.artistName}
       </Link>
 
-      <dl className="my-6 grid max-w-xl grid-cols-2 gap-4 rounded-lg border p-5">
+      <dl className="my-6 grid max-w-xl grid-cols-2 gap-4 rounded-xl border p-5">
         <dt>Album</dt>
         <dd>{track.albumName}</dd>
 
@@ -70,7 +70,7 @@ export default function TrackPage() {
           href={track.trackUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-block rounded bg-slate-900 px-5 py-3 text-white"
+          className="inline-block rounded-lg bg-accent px-5 py-3 text-white"
         >
           View on iTunes
         </a>

@@ -54,7 +54,7 @@ export default function PlaylistPage() {
 
       <p className="mb-2">{playlist.description}</p>
 
-      <p className="mb-6 text-slate-500">
+      <p className="mb-6 text-muted">
         {playlist.trackIds.length} tracks
       </p>
 
@@ -70,7 +70,7 @@ export default function PlaylistPage() {
       )}
 
       {mutation.isSuccess && (
-        <p role="status" className="mb-4 text-green-600">
+        <p role="status" className="mb-4 text-positive">
           Track removed.
         </p>
       )}
@@ -93,7 +93,7 @@ export default function PlaylistPage() {
                 trackId,
               })
             }
-            className="rounded border px-3 py-2 text-sm disabled:opacity-40"
+            className="rounded-lg border px-3 py-2 text-sm disabled:opacity-40"
           >
             {mutation.isPending ? "Saving..." : "Remove from playlist"}
           </button>

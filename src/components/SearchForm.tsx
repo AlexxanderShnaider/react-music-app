@@ -40,19 +40,19 @@ export default function SearchForm({
           {...register("term")}
           placeholder="Search music"
           aria-invalid={Boolean(errors.term)}
-          className="min-w-0 flex-1 rounded border border-slate-300 p-3"
+          className="min-w-0 flex-1 rounded-lg border border-line p-3"
         />
 
         <button
           type="submit"
-          className="rounded bg-slate-900 px-5 text-white"
+          className="rounded-lg bg-accent px-5 text-white"
         >
           Search
         </button>
       </div>
 
       {errors.term && (
-        <p role="alert" className="mt-2 text-sm text-red-600">
+        <p role="alert" className="mt-2 text-sm text-danger">
           {errors.term.message}
         </p>
       )}

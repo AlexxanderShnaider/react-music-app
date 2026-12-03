@@ -38,7 +38,7 @@ export default function ArtistPage() {
         {artist.name}
       </h1>
 
-      <p className="text-slate-500">
+      <p className="text-muted">
         {artist.genre}
       </p>
 
@@ -64,13 +64,13 @@ export default function ArtistPage() {
           {albums.map(album => (
             <article
               key={album.id}
-              className="rounded-lg border p-4"
+              className="rounded-xl border p-4"
             >
               <h3 className="font-semibold">
                 {album.title}
               </h3>
 
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-muted">
                 {formatDate(album.releaseDate)}
               </p>
 

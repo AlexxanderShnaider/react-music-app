@@ -15,7 +15,7 @@ export default function FavoritesPage() {
         Favorites
       </h1>
 
-      <p className="mb-6 text-slate-500">
+      <p className="mb-6 text-muted">
         {favoriteIds.length} saved tracks
       </p>
 
@@ -30,7 +30,7 @@ export default function FavoritesPage() {
           <button
             type="button"
             onClick={() => toggleFavorite(id)}
-            className="rounded border px-3 py-2 text-sm"
+            className="rounded-lg border px-3 py-2 text-sm"
           >
             Remove from favorites
           </button>

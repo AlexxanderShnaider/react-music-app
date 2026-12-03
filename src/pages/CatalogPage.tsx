@@ -97,9 +97,21 @@ export default function CatalogPage() {
 
   return (
     <section>
-      <h1 className="mb-6 text-3xl font-bold">
-        Discover music
-      </h1>
+      
+<div className="mb-8 overflow-hidden rounded-3xl bg-linear-to-br from-indigo-950 via-violet-900 to-fuchsia-800 p-8 text-white sm:p-12">
+        <span className="text-xs font-semibold uppercase tracking-widest text-violet-200">
+          Music discovery
+        </span>
+
+        <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+          Discover your next favorite song.
+        </h1>
+
+        <p className="mt-4 max-w-xl leading-relaxed text-violet-100">
+          Explore tracks and artists, discover new genres
+          and build your own music collection.
+        </p>
+      </div>
 
       <SearchForm
         key={term}
@@ -116,7 +128,7 @@ export default function CatalogPage() {
             onChange={event =>
               updateParameter("genre", event.target.value)
             }
-            className="rounded border border-slate-300 p-2"
+            className="rounded-lg border border-line p-2"
           >
             <option value="">All genres</option>
 
@@ -140,7 +152,7 @@ export default function CatalogPage() {
             onChange={event =>
               updateParameter("sort", event.target.value)
             }
-            className="rounded border border-slate-300 p-2"
+            className="rounded-lg border border-line p-2"
           >
             <option value="relevance">Relevance</option>
             <option value="title">Track name</option>
@@ -162,14 +174,14 @@ export default function CatalogPage() {
       )}
 
       {query.isFetching && !query.isPending && (
-        <p className="mb-4 text-slate-500">
+        <p className="mb-4 text-muted">
           Updating tracks...
         </p>
       )}
 
       {query.data && (
         <>
-          <p className="mb-4 text-slate-500">
+          <p className="mb-4 text-muted">
             Found {sortedTracks.length} tracks
           </p>
 
@@ -195,7 +207,7 @@ export default function CatalogPage() {
                 onClick={() =>
                   updateParameter("page", String(page - 1))
                 }
-                className="rounded border px-4 py-2 disabled:opacity-40"
+                className="rounded-lg border px-4 py-2 disabled:opacity-40"
               >
                 Previous
               </button>
@@ -209,7 +221,7 @@ export default function CatalogPage() {
                 onClick={() =>
                   updateParameter("page", String(page + 1))
                 }
-                className="rounded border px-4 py-2 disabled:opacity-40"
+                className="rounded-lg border px-4 py-2 disabled:opacity-40"
               >
                 Next
               </button>

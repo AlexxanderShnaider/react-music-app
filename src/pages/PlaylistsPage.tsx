@@ -73,7 +73,7 @@ export default function PlaylistsPage() {
       />
 
       {message && (
-        <p role="status" className="mb-4 text-green-600">
+        <p role="status" className="mb-4 text-positive">
           {message}
         </p>
       )}
@@ -101,7 +101,7 @@ export default function PlaylistsPage() {
           {playlists.map(playlist => (
             <article
               key={playlist.id}
-              className="rounded-lg border p-5"
+              className="rounded-xl border p-5"
             >
               <Link
                 to={`/playlists/${playlist.id}`}
@@ -110,7 +110,7 @@ export default function PlaylistsPage() {
                 {playlist.name}
               </Link>
 
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-muted">
                 {playlist.description || "No description"}
               </p>
 
@@ -125,7 +125,7 @@ export default function PlaylistsPage() {
                     setMessage("");
                     setEditingId(playlist.id);
                   }}
-                  className="rounded border px-3 py-2 text-sm disabled:opacity-40"
+                  className="rounded-lg border px-3 py-2 text-sm disabled:opacity-40"
                 >
                   Edit
                 </button>
@@ -133,7 +133,7 @@ export default function PlaylistsPage() {
                 <button
                   disabled={isSaving || mutation.isPending}
                   onClick={() => deletePlaylist(playlist.id)}
-                  className="rounded border border-red-500 px-3 py-2 text-sm text-red-600 disabled:opacity-40"
+                  className="rounded-lg border border-danger px-3 py-2 text-sm text-danger disabled:opacity-40"
                 >
                   {mutation.isPending &&
                     mutation.variables?.id === playlist.id
